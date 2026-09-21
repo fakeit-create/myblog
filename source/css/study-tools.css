@@ -55,3 +55,10 @@ body.feng-focus-mode #tech-particles { opacity:.18!important; }
 /* Performance: isolate overlays and skip off-screen search rows. */
 .feng-command-card,.feng-pomo-card{contain:layout paint}
 .feng-item{content-visibility:auto;contain-intrinsic-size:auto 58px}
+
+
+/* Global search groups every hit by source file, mirroring the scan hierarchy used by VS Code. */
+.feng-search-file{margin:7px 0 11px;border:1px solid var(--ft-line);border-radius:10px;overflow:hidden;background:rgba(67,190,226,.035)}
+.feng-search-file>header{display:flex;align-items:center;gap:8px;padding:9px 11px;border-bottom:1px solid var(--ft-line);color:var(--ft-text)}
+.feng-search-file>header>span{color:var(--ft-accent);font-size:11px}.feng-search-file>header>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.feng-search-file>header>small{margin-left:auto;color:var(--ft-accent);font:10px ui-monospace,monospace;white-space:nowrap}
+.feng-search-file .feng-item{border-radius:0!important;padding:8px 11px}.feng-search-file .feng-item+ .feng-item{border-top:1px solid rgba(91,211,244,.1)!important}.feng-search-hit>i{flex-basis:30px;height:25px;border-radius:5px;color:var(--ft-sub);background:transparent;font:10px ui-monospace,monospace}.feng-search-hit small{margin:0;white-space:normal;line-height:1.5}.feng-search-hit mark{padding:0 2px;border-radius:2px;color:inherit;background:rgba(255,207,74,.32)}
