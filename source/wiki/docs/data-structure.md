@@ -618,3 +618,64 @@ static void quick_sort(int A[], int left, int right) {
 - [2025 年数据结构真题](../questions-2025/#subject-ds)
 
 - [查看 408 历年真题总索引](../questions/)
+
+
+---
+
+## 我的补充记录（原文追加）
+
+```cpp
+// 枚举法，快排法。
+/// @brief 升序快排：选取首元素作为枢轴，通过左右指针完成一趟划分。
+void Qsort(int A[], int L, int R)
+{
+    if (L >= R) return;
+    int i = L, j = R;
+    int pivot = A[L];
+    while (i < j) {
+        while (i < j && A[j] >= pivot) j--;
+        while (i < j && A[i] <= pivot) i++;
+        if (i < j) swap(A[i], A[j]);
+    }
+    swap(A[L], A[i]);
+    Qsort(A, L, i - 1);
+    Qsort(A, i + 1, R);
+}
+
+// 找到以 p 为根的子树中，中序遍历的第一个结点
+ThreadNode *Firstnode(ThreadNode *p) {
+    while (p->ltag == 0) {   // 有左孩子
+        p = p->lchild;       // 一直向左走
+    }
+    return p;
+}
+
+// 找到结点 p 在中序遍历下的后继结点
+ThreadNode *Nextnode(ThreadNode *p) {
+    if (p->rtag == 0) {      // p 有右孩子
+        return Firstnode(p->rchild);
+    } else {                 // p 的右指针是后继线索
+        return p->rchild;
+    }
+}
+
+// 中序遍历整棵中序线索二叉树
+void Inorder(ThreadNode *T) {
+    for (ThreadNode *p = Firstnode(T); p != NULL; p = Nextnode(p)) {
+        visit(p);            // 访问结点
+    }
+}
+```
+
+- 后缀表达式：运算符等级相同时，按从左到右的顺序计算。
+- KMP：主串指针最多前进 n 次；虽然 j 会回退，但总回退次数受此前前进次数限制，因此时间复杂度为 O(m+n)。
+- Dijkstra：从一个点出发，求各点最短路径；Prim：每次选最便宜的边，将所有点连成树。
+- 哈希查找成功时，平均查找长度的分母为关键字个数；查找失败时分母为散列表位置个数。
+- B 树形成：关键字拆分，取中间关键字作为新根（或上升到父结点）。m 阶 B 树中 m 为最多孩子数；根结点至少有 1 个 key，非根结点最少 key 数为 ceil(m/2)-1。
+- 希尔排序中的 d 是增量，不只是普通间隔。
+- 建堆标准做法：从最后一个非叶结点开始向前调整。
+- 只有后序线索树的遍历需要栈。
+- 找前十大元素使用小根堆；堆排序得到升序序列使用大根堆。
+- 森林的先根遍历对应二叉树的先序遍历；森林的后根遍历对应二叉树的中序遍历。
+- 二叉排序树：左子树关键字小于根，右子树关键字大于根。
+- 败者树的内部结点保存败者。
